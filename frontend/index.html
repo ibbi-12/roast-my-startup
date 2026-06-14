@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROASTMYSTARTUP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>ROASTMY<br>STARTUP</h1>
+      <p class="tagline">5 EXPERT CRITICS &mdash; 1 BRUTAL VERDICT &mdash; NO SURVIVORS</p>
+      <div class="divider"></div>
+    </header>
+
+    <div id="error-banner" class="error-banner hidden">
+      <span id="error-text"></span>
+      <button class="error-close" onclick="dismissError()">[ DISMISS ]</button>
+    </div>
+
+    <section class="input-section">
+      <label class="field-label">YOUR PITCH</label>
+      <textarea
+        id="pitch-input"
+        placeholder="Describe your startup in one sentence. e.g. &quot;Uber for dog walks using blockchain and AI&quot;"
+        maxlength="300"
+      ></textarea>
+      <div class="char-count"><span id="char-count">0</span>/300</div>
+
+      <div class="severity-row">
+        <span class="field-label">SEVERITY</span>
+        <div class="severity-options">
+          <label class="sev-opt">
+            <input type="radio" name="severity" value="gentle" />
+            <span>GENTLE</span>
+          </label>
+          <label class="sev-opt">
+            <input type="radio" name="severity" value="medium" checked />
+            <span>MEDIUM</span>
+          </label>
+          <label class="sev-opt">
+            <input type="radio" name="severity" value="brutal" />
+            <span>BRUTAL</span>
+          </label>
+        </div>
+      </div>
+
+      <button id="roast-btn" onclick="startRoast()">
+        <span id="btn-text">ROAST ME</span>
+      </button>
+    </section>
+
+    <div id="status-line" class="status-line hidden">
+      <span class="prompt">&gt;</span>
+      <span id="status-text">THINKING...</span>
+      <span class="cursor">_</span>
+    </div>
+
+    <section id="roast-section" class="roast-section hidden">
+      <div class="section-header">
+        <span class="section-title">THE PANEL</span>
+        <div class="divider"></div>
+      </div>
+
+      <div class="cards-grid">
+
+        <div class="agent-card" id="card-vc_agent" data-state="waiting">
+          <div class="card-header vc">
+            <span class="agent-label">VC AGENT</span>
+            <span class="card-badge" id="badge-vc_agent"></span>
+          </div>
+          <div class="card-body" id="body-vc_agent">
+            <div class="skeleton-wrap">
+              <div class="skeleton-line" style="width:90%"></div>
+              <div class="skeleton-line" style="width:72%"></div>
+              <div class="skeleton-line" style="width:84%"></div>
+              <div class="skeleton-line" style="width:61%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-card" id="card-cto_agent" data-state="waiting">
+          <div class="card-header cto">
+            <span class="agent-label">CTO AGENT</span>
+            <span class="card-badge" id="badge-cto_agent"></span>
+          </div>
+          <div class="card-body" id="body-cto_agent">
+            <div class="skeleton-wrap">
+              <div class="skeleton-line" style="width:78%"></div>
+              <div class="skeleton-line" style="width:95%"></div>
+              <div class="skeleton-line" style="width:68%"></div>
+              <div class="skeleton-line" style="width:85%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-card" id="card-customer_agent" data-state="waiting">
+          <div class="card-header customer">
+            <span class="agent-label">CUSTOMER AGENT</span>
+            <span class="card-badge" id="badge-customer_agent"></span>
+          </div>
+          <div class="card-body" id="body-customer_agent">
+            <div class="skeleton-wrap">
+              <div class="skeleton-line" style="width:88%"></div>
+              <div class="skeleton-line" style="width:65%"></div>
+              <div class="skeleton-line" style="width:79%"></div>
+              <div class="skeleton-line" style="width:91%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-card" id="card-competitor_agent" data-state="waiting">
+          <div class="card-header competitor">
+            <span class="agent-label">COMPETITOR ANALYST</span>
+            <span class="card-badge" id="badge-competitor_agent"></span>
+          </div>
+          <div class="card-body" id="body-competitor_agent">
+            <div class="skeleton-wrap">
+              <div class="skeleton-line" style="width:75%"></div>
+              <div class="skeleton-line" style="width:90%"></div>
+              <div class="skeleton-line" style="width:63%"></div>
+              <div class="skeleton-line" style="width:82%"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="rebuttal-section" class="rebuttal-section hidden">
+        <div class="section-header">
+          <span class="section-title">REBUTTAL ROUND</span>
+          <div class="divider"></div>
+        </div>
+        <div id="rebuttal-list"></div>
+      </div>
+    </section>
+
+    <section id="memo-section" class="memo-section hidden">
+      <div class="section-header">
+        <span class="section-title">INVESTMENT MEMO</span>
+        <div class="divider"></div>
+      </div>
+      <div id="memo-content" class="memo-content"></div>
+      <div class="score-block">
+        <div class="score-label-top">INVESTABILITY SCORE</div>
+        <div id="score-display" class="score-display">—</div>
+        <div class="score-denom">/ 10</div>
+      </div>
+    </section>
+
+    <div id="reset-row" class="reset-row hidden">
+      <button class="reset-btn" onclick="resetUI()">[ ROAST ANOTHER ]</button>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
